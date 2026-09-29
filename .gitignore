@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+outputs/
+validation_data/
+*.h5ad
+*.h5
+*.RData
+.idea/
+.vscode/

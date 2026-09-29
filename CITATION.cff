@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the software and the associated manuscript."
+type: software
+authors:
+  - given-names: Zheng
+    family-names: Ye
+    email: charles_ye@126.com
+title: "Spatially grounded virtual agents reveal strategy-dependent tumour equilibria - analysis code"
+version: "0.1.0"
+date-released: "TODO-SET-DATE"
+repository-code: "TODO-SET-GITHUB-URL"
+license: MIT
+preferred-citation:
+  type: article
+  authors:
+    - given-names: Zheng
+      family-names: Ye
+  title: "Spatially grounded virtual agents reveal strategy-dependent tumour equilibria"
+  journal: "Nature Communications"
+  year: 2026
+  note: "Add the DOI once the manuscript has been assigned one."

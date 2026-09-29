@@ -1,0 +1,92 @@
+{
+  "datasets": [
+    {
+      "name": "breast_visium",
+      "coordinates": "data/derived_inputs/breast_visium_a1/coordinates.csv",
+      "history": "data/derived_inputs/breast_visium_a1/iteration_history.json",
+      "source_group": "breast",
+      "replication_type": "main_biological"
+    },
+    {
+      "name": "breast_visium_a2",
+      "coordinates": "data/derived_inputs/breast_visium_a2/coordinates.csv",
+      "history": "data/derived_inputs/breast_visium_a2/iteration_history.json",
+      "source_group": "breast",
+      "replication_type": "external_biological"
+    },
+    {
+      "name": "prostate_h5ad",
+      "coordinates": "data/derived_inputs/prostate_h5ad/coordinates.csv",
+      "history": "data/derived_inputs/prostate_h5ad/iteration_history.json",
+      "source_group": "prostate",
+      "replication_type": "main_biological"
+    },
+    {
+      "name": "colorectal_h5ad",
+      "coordinates": "data/derived_inputs/colorectal_h5ad/coordinates.csv",
+      "history": "data/derived_inputs/colorectal_h5ad/iteration_history.json",
+      "source_group": "colorectal",
+      "replication_type": "main_biological"
+    },
+    {
+      "name": "colorectal_visium_hd_public",
+      "coordinates": "data/derived_inputs/colorectal_visium_hd_public/coordinates.csv",
+      "history": "data/derived_inputs/colorectal_visium_hd_public/iteration_history.json",
+      "source_group": "colorectal",
+      "replication_type": "technical_reproduction"
+    },
+    {
+      "name": "colon_visium_hd_fresh_frozen_public",
+      "coordinates": "data/derived_inputs/colon_visium_hd_fresh_frozen_public/coordinates.csv",
+      "history": "data/derived_inputs/colon_visium_hd_fresh_frozen_public/iteration_history.json",
+      "source_group": "colorectal",
+      "replication_type": "external_biological"
+    }
+  ],
+  "default_k": 6,
+  "memory_weight": 0.6,
+  "interaction_weight": 0.5,
+  "k_sensitivity": [
+    4,
+    6,
+    8,
+    12
+  ],
+  "doses": [
+    -0.6,
+    -0.45,
+    -0.3,
+    -0.15,
+    0.0,
+    0.15,
+    0.3,
+    0.45,
+    0.6
+  ],
+  "max_rounds": 40,
+  "basin_perturbation_fractions": [
+    0.0,
+    0.02,
+    0.05,
+    0.1,
+    0.15,
+    0.2,
+    0.3,
+    0.4
+  ],
+  "basin_seeds": [
+    11,
+    23,
+    37,
+    53,
+    71
+  ],
+  "stability_fraction": 0.05,
+  "stability_seeds": [
+    101,
+    211,
+    307,
+    401,
+    503
+  ]
+}
