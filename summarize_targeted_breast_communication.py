@@ -18,6 +18,9 @@ OUT.mkdir(parents=True, exist_ok=True)
 # keeps the smallest text above the journal floor at 190 mm.
 WIDTH_MM = 233.9
 fs.apply(WIDTH_MM)
+# The CSV carries raw section keys; the figure shows the same names every other shipped
+# figure uses, so the legend does not introduce a third spelling of the sections.
+SECTION_LABEL = {"breast_A1": "Breast A1", "breast_A2": "Breast A2"}
 focus = pd.DataFrame({
     "axis": ["support_to_attack_TGFb", "suppress_to_attack_TGFb", "support_to_proliferate_VEGF"],
     "source": ["support", "suppress", "support"],
@@ -49,7 +52,8 @@ replication.to_csv(OUT / "locked_axis_cross_section_replication.csv", index=Fals
 fig, axes = plt.subplots(1, 2, figsize=(9.2, 4.5))
 for idx, section in enumerate(["breast_A1", "breast_A2"]):
     part = merged[merged.section.eq(section)].set_index("axis").reindex(focus.axis)
-    axes[0].bar(np.arange(3) + (idx - 0.5) * 0.35, part.prob, width=0.35, label=section)
+    axes[0].bar(np.arange(3) + (idx - 0.5) * 0.35, part.prob, width=0.35,
+                label=SECTION_LABEL[section])
 axes[0].set_xticks(np.arange(3), ["support->attack\nTGFb", "suppress->attack\nTGFb", "support->proliferate\nVEGF"],
                    fontsize=fs.size("tick"))
 axes[0].set_ylabel("CellChat aggregate probability")
@@ -58,7 +62,8 @@ fs.panel(axes[0], "a")
 axes[0].legend(frameon=False)
 for idx, section in enumerate(["breast_A1", "breast_A2"]):
     part = merged[merged.section.eq(section)].set_index("axis").reindex(focus.axis)
-    axes[1].bar(np.arange(3) + (idx - 0.5) * 0.35, part.commot_signal, width=0.35, label=section)
+    axes[1].bar(np.arange(3) + (idx - 0.5) * 0.35, part.commot_signal, width=0.35,
+                label=SECTION_LABEL[section])
 axes[1].set_xticks(np.arange(3), ["support->attack\nTGFb", "suppress->attack\nTGFb", "support->proliferate\nVEGF"],
                    fontsize=fs.size("tick"))
 axes[1].set_ylabel("COMMOT spatial transport signal")
