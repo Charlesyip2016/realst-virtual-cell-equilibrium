@@ -18,6 +18,8 @@ An agent is one spatial observation unit. It may be a multicellular Visium spot,
 
 The current real-data workflow uses the saved terminal labels as the reference state for the equilibrium experiments. In `run_experiments.py`, the reference labels are copied into `initial_labels` before the model is built. Thus, the recovery target and the labels used to estimate the empirical interaction matrix arise from the same reference input. This is deliberate and must be interpreted as a self-consistency and perturbation-robustness analysis, not as independent prediction of an unseen biological equilibrium.
 
+The label source is named once. "Real-ST" denotes the upstream real-data workflow that produced these inputs: each public h5ad file was reduced to a 44-marker expression matrix with a per-spot cell-type annotation, and an earlier spatial-game run over those inputs recorded its assignments round by round, the final round supplying the reference labels shipped here. That workflow is outside this release; its marker selection, its cell-type annotation and its derivation of strategy labels from them are not re-derived, reproduced or independently audited by any analysis in this paper.
+
 ## 2. Spatial graph
 
 For $n$ observations, a $k$-nearest-neighbour graph is constructed from the observed coordinates. The default is $k=6$. A KD-tree returns the nearest $k$ neighbours after excluding the observation itself:

@@ -15,6 +15,14 @@ per dataset:
 | `coordinates.csv` | spot identifier plus `x`, `y` in image-pixel space |
 | `iteration_history.json` | Real-ST per-round assignments; round 0 gives the starting state, the last round gives the reference strategy labels |
 
+`Real-ST` is the upstream real-data workflow that produced these files: each public h5ad was
+reduced to a 44-marker expression matrix with a per-spot cell-type annotation, and an earlier
+spatial-game run over those inputs recorded the per-round assignments shipped here. That workflow
+is not part of this repository, and none of its steps - marker selection, cell-type annotation, or
+the derivation of strategy labels from them - are re-derived or independently audited by the
+analyses in it. The recovery metrics therefore score agreement with a reference state supplied by
+the same source that informs the interaction matrix; see `docs/ALGORITHM_SPECIFICATION.md` section 1.
+
 Six datasets, 4.8 MB total:
 
 | dataset | source group | role |
