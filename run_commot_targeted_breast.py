@@ -1,7 +1,8 @@
 #!/usr/bin/env python
 """Run COMMOT on pre-locked CellChat pathways using identical breast inputs.
 
-Run this file with <local-checkout>空间博弈\.commot_py310\python.exe.
+Run this file with the dedicated COMMOT interpreter, `.commot_py310/python.exe` in the
+project root; the base analysis environment does not carry COMMOT.
 """
 
 from __future__ import annotations

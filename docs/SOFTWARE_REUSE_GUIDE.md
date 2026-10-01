@@ -14,7 +14,7 @@ The public API treats observations as virtual ecological agents. A Visium spot i
 
 ```powershell
 pip install -e virtual_cell_equilibrium_upgrade
-realst-equilibrium --project-root <local-checkout>空间博弈
+realst-equilibrium --project-root .
 realst-equilibrium-synthetic
 ```
 
