@@ -7,14 +7,20 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+import figure_style as fs
+
+
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "outputs" / "organoid_validation"
 FIG = HERE / "outputs" / "figures"
 FIG.mkdir(exist_ok=True)
-plt.rcParams.update({"font.family": "Arial", "font.size": 9, "axes.titlesize": 11, "pdf.fonttype": 42, "ps.fonttype": 42})
+# Export width measured from the shipped PDF MediaBox; it sets the size uplift that
+# keeps the smallest text above the journal floor at 190 mm.
+WIDTH_MM = 216.3
 
 
 def main() -> int:
+    fs.apply(WIDTH_MM)
     sample = pd.read_csv(OUT / "organoid_sample_level_predictions.csv")
     comp = pd.read_csv(OUT / "organoid_condition_direction_comparison.csv")
     groups = sorted(comp.panel.unique())
@@ -31,7 +37,7 @@ def main() -> int:
     ax[0].bar(x + width / 2, predicted, width, label="Predicted shift", color="#D55E00")
     ax[0].set_xticks(x, [names.get(str(g), str(g)) for g in groups], rotation=20, ha="right")
     ax[0].set_ylabel("Change in injury-state fraction"); ax[0].set_title("Observed versus predicted perturbation")
-    ax[0].legend(frameon=False, fontsize=7)
+    ax[0].legend(frameon=False)
 
     for panel, part in comp.groupby("panel"):
         part = part.sort_values("bias_level")
@@ -39,7 +45,7 @@ def main() -> int:
     ax[1].axhline(0, color="black", linewidth=0.7); ax[1].set_ylim(-1, 1)
     ax[1].set_xlabel("Pre-specified perturbation bias"); ax[1].set_ylabel("Direction cosine")
     ax[1].set_title("Bias sensitivity of external direction")
-    ax[1].legend(frameon=False, fontsize=7)
+    ax[1].legend(frameon=False)
 
     # Expression-module directionality is shown as an orthogonal check.
     rows = []
@@ -54,11 +60,10 @@ def main() -> int:
     piv.plot(kind="bar", ax=ax[2], color=["#0072B2", "#D55E00"], width=0.72)
     ax[2].set_xticklabels([x.replace("_", " ") for x in piv.index], rotation=25, ha="right")
     ax[2].set_ylabel("Module score change"); ax[2].set_title("Orthogonal expression response")
-    ax[2].legend([names.get(str(x), str(x)) for x in piv.columns], frameon=False, fontsize=7)
-    for a, letter in zip(ax, "abc"): a.text(-0.13, 1.06, letter, transform=a.transAxes, fontsize=14, fontweight="bold")
-    fig.savefig(FIG / "figure8_organoid_perturbation_validation.png", dpi=600, bbox_inches="tight", facecolor="white")
-    fig.savefig(FIG / "figure8_organoid_perturbation_validation.pdf", bbox_inches="tight", facecolor="white")
-    plt.close(fig)
+    ax[2].legend([names.get(str(x), str(x)) for x in piv.columns], frameon=False)
+    for a, letter in zip(ax, "abc"):
+        fs.panel(a, letter)
+    fs.save(fig, FIG, "figure8_organoid_perturbation_validation")
     module.to_csv(OUT / "organoid_module_directionality.csv", index=False)
     print("wrote", FIG / "figure8_organoid_perturbation_validation.png")
     return 0

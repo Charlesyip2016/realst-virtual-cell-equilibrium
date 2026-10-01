@@ -7,18 +7,17 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-
-# Journal production needs embedded outline fonts, not matplotlib's default
-# Type 3 bitmaps, and one font family across every figure in the package.
-plt.rcParams.update({
-    "font.family": "Arial", "font.size": 8.5, "axes.titlesize": 9.5, "axes.labelsize": 8.5,
-    "xtick.labelsize": 7.5, "ytick.labelsize": 7.5, "legend.fontsize": 7.5,
-    "pdf.fonttype": 42, "ps.fonttype": 42,
-})
+import figure_style as fs
 
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "outputs" / "full_transcriptome_breast_comparators"
+# Export width measured from the shipped PDF MediaBox. This figure is far past the
+# 190 mm column, so figure_style inflates the whole ladder to keep the smallest text
+# above the journal floor once the typesetter shrinks it.
+WIDTH_MM = 233.8
+fs.apply(WIDTH_MM)
+
 summary = pd.read_csv(OUT / "full_transcriptome_native_comparator_summary.csv")
 a1 = pd.read_csv(OUT / "breast_A1_liana_consensus_interactions.csv")
 a2 = pd.read_csv(OUT / "breast_A2_liana_consensus_interactions.csv")
@@ -44,7 +43,7 @@ meta = pd.DataFrame([{
 }])
 meta.to_csv(OUT / "full_transcriptome_comparator_replication_summary.csv", index=False)
 
-fig, axes = plt.subplots(1, 2, figsize=(10.5, 4.1))
+fig, axes = plt.subplots(1, 2, figsize=(9.2, 4.1))
 x = np.arange(len(stagate))
 axes[0].bar(x - 0.17, stagate.ari_vs_terminal_strategy, width=0.34, label="ARI", color="#0072B2")
 axes[0].bar(x + 0.17, stagate.nmi_vs_terminal_strategy, width=0.34, label="NMI", color="#D55E00")
@@ -52,20 +51,19 @@ axes[0].set_xticks(x, ["Breast A1", "Breast A2"])
 axes[0].set_ylim(0, 0.18)
 axes[0].set_ylabel("agreement with terminal strategy")
 axes[0].set_title("STAGATE representation is complementary")
-axes[0].text(-0.14, 1.06, "a", transform=axes[0].transAxes, fontsize=14, fontweight="bold")
+fs.panel(axes[0], "a")
 axes[0].legend(frameon=False)
 
 axes[1].bar(["shared top-20", "other top-20 entries"], [len(top20), 20 - len(top20)], color=["#009E73", "#999999"])
 axes[1].set_ylim(0, 22)
 axes[1].set_ylabel("LIANA interactions")
 axes[1].set_title("Official-resource LIANA ranking replication")
-axes[1].text(-0.14, 1.06, "b", transform=axes[1].transAxes, fontsize=14, fontweight="bold")
+fs.panel(axes[1], "b")
 axes[1].text(0, len(top20) + 0.7, f"{len(top20)}/20", ha="center")
 axes[1].text(0.5, -0.22, f"Top signals were dominated by {dominant_name} ({dominant_count}/{len(top20)} shared).",
-             transform=axes[1].transAxes, ha="center", fontsize=8, color="#555555")
+             transform=axes[1].transAxes, ha="center", fontsize=fs.size("note"), color="#555555")
 fig.tight_layout()
-fig.savefig(OUT / "figure12_full_transcriptome_native_comparators.pdf", bbox_inches="tight")
-fig.savefig(OUT / "figure12_full_transcriptome_native_comparators.png", dpi=600, bbox_inches="tight")
+fs.save(fig, OUT, "figure12_full_transcriptome_native_comparators")
 
 report = [
     "# Full-Transcriptome Breast Native-Comparator Interpretation",

@@ -41,7 +41,7 @@ pandas, scipy, matplotlib, openpyxl.
 ## Run
 
 ```bash
-python -m unittest discover -s tests -p "test_*.py"   # 9 tests, no data needed
+python -m unittest discover -s tests -p "test_*.py"   # 16 tests, no data needed
 python run_synthetic_benchmark.py                      # planted-equilibrium benchmark
 python run_experiments.py                              # six spatial runs -> outputs/
 python run_statistical_analysis.py                     # paired bootstrap + Wilcoxon
@@ -61,6 +61,7 @@ config/datasets.json             all run parameters (k, weights, seeds, grids)
 data/derived_inputs/             coordinates + iteration history for the six runs
 tests/                           engine, statistics and benchmark unit tests
 run_*.py                         analysis entry points
+figure_style.py                  one font ladder + panel-letter rule for every figure
 generate_*.py, plot_*.py         figure construction
 summarize_*.py, verify_*.py      cross-run summaries and the ablation identity checks
 docs/                            methods, algorithm specification, data provenance

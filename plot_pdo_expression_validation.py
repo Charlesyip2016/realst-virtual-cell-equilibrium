@@ -7,18 +7,17 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
+import figure_style as fs
 
-# Journal production needs embedded outline fonts, not matplotlib's default
-# Type 3 bitmaps, and one font family across every figure in the package.
-plt.rcParams.update({
-    "font.family": "Arial", "font.size": 8.5, "axes.titlesize": 9.5, "axes.labelsize": 8.5,
-    "xtick.labelsize": 7.5, "ytick.labelsize": 7.5, "legend.fontsize": 7.5,
-    "pdf.fonttype": 42, "ps.fonttype": 42,
-})
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "outputs" / "organoid_validation"
 FIG = HERE / "outputs" / "figures"
+# Export width measured from the shipped PDF MediaBox; it sets the size uplift that
+# keeps the smallest text above the journal floor at 190 mm.
+WIDTH_MM = 211.2
+fs.apply(WIDTH_MM)
+
 df = pd.read_csv(OUT / "pdo_expression_module_validation.csv")
 df["label"] = df["module"].str.replace("_", " ")
 fig, ax = plt.subplots(figsize=(8.2, 4.2), constrained_layout=True)
@@ -37,8 +36,6 @@ ax.set_xticks(x, [m.replace("_", " ") for m in modules], rotation=25, ha="right"
 ax.set_ylabel("Treatment - control module score")
 ax.set_title("Orthogonal patient-derived organoid perturbation")
 ax.legend(frameon=False)
-ax.text(-0.1, 1.05, "a", transform=ax.transAxes, fontsize=14, fontweight="bold")
-fig.savefig(FIG / "figure9_pdo_expression_validation.png", dpi=600, bbox_inches="tight", facecolor="white")
-fig.savefig(FIG / "figure9_pdo_expression_validation.pdf", bbox_inches="tight", facecolor="white")
-plt.close(fig)
+fs.panel(ax, "a")
+fs.save(fig, FIG, "figure9_pdo_expression_validation")
 print(FIG / "figure9_pdo_expression_validation.png")
