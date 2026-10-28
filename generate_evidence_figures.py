@@ -224,7 +224,9 @@ def equilibrium_transitions() -> None:
     basin = pd.read_csv(OUT / "tables" / "equilibrium_basin_runs.csv")
     hysteresis = pd.read_csv(OUT / "tables" / "dose_hysteresis_summary.csv")
     hysteresis = hysteresis[hysteresis.dataset.isin(DISPLAY)]
-    chosen = [("breast_visium_a2", "proliferate", "Breast A2"),
+    # Same rule as the manuscript's "largest displacement" list and as Figure 1e: the
+    # strategy with the largest maximum composition L1 shift in each section.
+    chosen = [("breast_visium_a2", "dormant", "Breast A2"),
               ("prostate_h5ad", "invade", "Prostate"),
               ("colorectal_h5ad", "resist", "CRC HD"),
               ("colon_visium_hd_fresh_frozen_public", "dormant", "Independent colon HD")]
