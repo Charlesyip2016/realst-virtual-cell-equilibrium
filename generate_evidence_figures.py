@@ -9,6 +9,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from matplotlib.lines import Line2D
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Rectangle
 
 import figure_style as fs
@@ -211,37 +212,91 @@ def method_flow() -> None:
 
 
 def equilibrium_transitions() -> None:
+    """The sections and strategies Figure 1 leaves out, plus the full hysteresis map.
+
+    Breast A1 support paths and basins are panels c and d of Figure 1, so repeating them
+    here made this figure a duplicate. It now carries the four sections Figure 1 does not
+    show and the maximum hysteresis gap for every strategy and section, which no other
+    figure displays.
+    """
     fs.apply(WIDTH_MM["figure7_equilibrium_state_transitions"])
     path = pd.read_csv(OUT / "tables" / "dose_path_trajectories.csv")
-    path = path[(path.dataset == "breast_visium") & (path.strategy == "support")]
     basin = pd.read_csv(OUT / "tables" / "equilibrium_basin_runs.csv")
-    basin = basin[basin.dataset == "breast_visium"]
-    response = pd.read_csv(OUT / "tables" / "strategy_dose_response.csv")
-    chosen = [("breast_visium", "support", "Breast A1"), ("colorectal_h5ad", "resist", "CRC HD"), ("prostate_h5ad", "invade", "Prostate")]
-    fig, ax = plt.subplots(1, 3, figsize=(8.4, 3.4), constrained_layout=True)
-    for direction, part in path.groupby("path_direction"):
-        part = part.sort_values("dose")
-        ax[0].plot(part.dose, part.target_fraction, marker="o", linewidth=1.8, markersize=4, label=direction.title())
-    ax[0].set_title("Path dependence: Breast A1")
-    ax[0].set_xlabel("Support bias"); ax[0].set_ylabel("Terminal support fraction"); ax[0].legend(frameon=False)
-    colors = {0: "#0072B2", 1: "#D55E00", 2: "#009E73", 3: "#CC79A7"}
-    for bid, part in basin.groupby("basin_id"):
-        ax[1].scatter(part.initial_perturbation_fraction, part.composition_jsd_to_observed_initial_control,
-                       s=38, color=colors.get(int(bid), "#555555"), label=f"Basin {int(bid)+1}")
-    ax[1].set_title("Initial-state basins: Breast A1")
-    ax[1].set_xlabel("Initial label perturbation fraction"); ax[1].set_ylabel("Terminal composition JSD"); ax[1].legend(frameon=False)
+    hysteresis = pd.read_csv(OUT / "tables" / "dose_hysteresis_summary.csv")
+    hysteresis = hysteresis[hysteresis.dataset.isin(DISPLAY)]
+    chosen = [("breast_visium_a2", "proliferate", "Breast A2"),
+              ("prostate_h5ad", "invade", "Prostate"),
+              ("colorectal_h5ad", "resist", "CRC HD"),
+              ("colon_visium_hd_fresh_frozen_public", "dormant", "Independent colon HD")]
+    colors = {"Breast A2": "#0072B2", "Prostate": "#009E73", "CRC HD": "#D55E00",
+              "Independent colon HD": "#CC79A7"}
+    fig = plt.figure(figsize=(8.4, 3.8), constrained_layout=True)
+    grid = fig.add_gridspec(2, 2, width_ratios=[2.1, 1.0], height_ratios=[1.0, 1.05],
+                            wspace=0.18, hspace=0.38)
+    ax_path = fig.add_subplot(grid[0, 0])
+    ax_gap = fig.add_subplot(grid[0, 1])
+    lower = grid[1, :].subgridspec(1, len(chosen), wspace=0.34)
+    ax_basin = [fig.add_subplot(lower[0, i]) for i in range(len(chosen))]
+
     for dataset, strategy, name in chosen:
-        part = response[(response.dataset == dataset) & (response.strategy == strategy)].sort_values("dose")
-        ax[2].plot(part.dose, part.target_fraction, marker="o", linewidth=1.8, markersize=4, label=f"{name}: {strategy}")
-    ax[2].set_title("Dataset-specific equilibrium transitions")
-    ax[2].set_xlabel("Strategy bias"); ax[2].set_ylabel("Terminal target fraction"); ax[2].legend(frameon=False)
-    for a, letter in zip(ax, "abc"):
-        fs.panel(a, letter)
+        part = path[(path.dataset == dataset) & (path.strategy == strategy)]
+        for direction, style in (("ascending", "-"), ("descending", "--")):
+            line = part[part.path_direction == direction].sort_values("dose")
+            ax_path.plot(line.dose, line.target_fraction, color=colors[name], linestyle=style,
+                         marker="o", markersize=3.2, linewidth=1.5)
+    handles = [Line2D([], [], color=color, linewidth=1.6, label=name) for name, color in colors.items()]
+    handles += [Line2D([], [], color="#444444", linewidth=1.6, linestyle="-", label="Ascending"),
+                Line2D([], [], color="#444444", linewidth=1.6, linestyle="--", label="Descending")]
+    # Below the axes: every curve along the top of this panel is a descending path near 1.0,
+    # so an in-axes legend either hides them or has to shrink the plotted band.
+    ax_path.legend(handles=handles, frameon=False, ncol=3, loc="upper left",
+                   bbox_to_anchor=(0.0, -0.26), columnspacing=1.4, handlelength=1.8)
+    ax_path.set_title("Path dependence in the sections not shown in Fig. 1")
+    ax_path.set_xlabel("Strategy bias")
+    ax_path.set_ylabel("Terminal target fraction")
+
+    gap = (hysteresis.groupby(["strategy", "dataset"]).hysteresis_gap.max()
+           .unstack().loc[STRATEGIES, list(DISPLAY)])
+    image = ax_gap.imshow(gap.to_numpy(), cmap="Blues", vmin=0.0, vmax=1.0, aspect="auto")
+    for row in range(gap.shape[0]):
+        for col in range(gap.shape[1]):
+            value = float(gap.iat[row, col])
+            ax_gap.text(col, row, f"{value:.2f}", ha="center", va="center",
+                        fontsize=fs.size("tick"),
+                        color="white" if value > 0.62 else "#1a1a1a")
+    ax_gap.set_xticks(range(gap.shape[1]))
+    ax_gap.set_xticklabels(["Breast A1", "Breast A2", "Prostate", "CRC HD", "Colon HD"],
+                           rotation=35, ha="right")
+    ax_gap.set_yticks(range(gap.shape[0]))
+    ax_gap.set_yticklabels([s.capitalize() for s in gap.index])
+    ax_gap.set_title("Maximum hysteresis gap")
+    ax_gap.spines[["top", "right", "left", "bottom"]].set_visible(False)
+    bar = fig.colorbar(image, ax=ax_gap, fraction=0.05, pad=0.03)
+    bar.set_label("Fraction", size=fs.size("axis"))
+    bar.ax.tick_params(labelsize=fs.size("tick"))
+
+    basin_colors = {0: "#0072B2", 1: "#D55E00", 2: "#009E73", 3: "#CC79A7"}
+    short = {"Breast A2": "Breast A2", "Prostate": "Prostate", "CRC HD": "CRC HD",
+             "Independent colon HD": "Colon HD"}
+    for ax, (dataset, _strategy, name) in zip(ax_basin, chosen):
+        part = basin[basin.dataset == dataset]
+        for basin_id, members in part.groupby("basin_id"):
+            ax.scatter(members.initial_perturbation_fraction,
+                       members.composition_jsd_to_observed_initial_control,
+                       s=16, color=basin_colors.get(int(basin_id), "#555555"), edgecolor="none")
+        ax.set_title(f"{short[name]} ({part.basin_id.nunique()} basins)")
+        ax.set_xlabel("Initial perturbation")
+    ax_basin[0].set_ylabel("Terminal composition JSD")
+    for ax, letter in [(ax_path, "a"), (ax_gap, "b"), (ax_basin[0], "c")]:
+        fs.panel(ax, letter)
     fs.save(fig, FIG, "figure7_equilibrium_state_transitions")
-    path.to_csv(OUT / "tables" / "figure7_breast_support_path_source.csv", index=False)
-    basin.to_csv(OUT / "tables" / "figure7_breast_basin_source.csv", index=False)
-    response[response.apply(lambda r: (r.dataset, r.strategy) in {(x[0], x[1]) for x in chosen}, axis=1)].to_csv(
-        OUT / "tables" / "figure7_cross_dataset_transition_source.csv", index=False)
+    keep = {(dataset, strategy) for dataset, strategy, _name in chosen}
+    path[path.apply(lambda row: (row.dataset, row.strategy) in keep, axis=1)].to_csv(
+        OUT / "tables" / "figure7_path_source.csv", index=False)
+    basin[basin.dataset.isin([dataset for dataset, _s, _n in chosen])].to_csv(
+        OUT / "tables" / "figure7_basin_source.csv", index=False)
+    hysteresis.groupby(["dataset", "strategy"]).hysteresis_gap.max().reset_index().to_csv(
+        OUT / "tables" / "figure7_hysteresis_source.csv", index=False)
 
 
 if __name__ == "__main__":
