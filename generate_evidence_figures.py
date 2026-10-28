@@ -253,7 +253,7 @@ def equilibrium_transitions() -> None:
     # so an in-axes legend either hides them or has to shrink the plotted band.
     ax_path.legend(handles=handles, frameon=False, ncol=3, loc="upper left",
                    bbox_to_anchor=(0.0, -0.26), columnspacing=1.4, handlelength=1.8)
-    ax_path.set_title("Path dependence in the sections not shown in Fig. 1")
+    ax_path.set_title("Path dependence in the other four sections")
     ax_path.set_xlabel("Strategy bias")
     ax_path.set_ylabel("Terminal target fraction")
 
