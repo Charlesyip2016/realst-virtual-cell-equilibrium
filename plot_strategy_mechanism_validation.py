@@ -15,7 +15,7 @@ OUT = HERE / "outputs" / "strategy_mechanism_validation"
 # Export width measured from the shipped PDF MediaBox. This figure is far past the
 # 190 mm column, so figure_style inflates the whole ladder to keep the smallest text
 # above the journal floor once the typesetter shrinks it.
-WIDTH_MM = 216.4
+WIDTH_MM = 224.0
 fs.apply(WIDTH_MM)
 
 frame = pd.read_csv(OUT / "strategy_module_construct_validity.csv")
@@ -49,7 +49,7 @@ axes[1].set_ylabel("AUC")
 axes[1].set_title("Consistency boundary retained")
 fs.panel(axes[1], "b")
 axes[1].legend(frameon=False)
-axes[1].text(0.02, -0.22, "Spatial-block summaries are descriptive; spots are not patient replicates.",
+axes[1].text(0.02, -0.22, "Full-section summaries are descriptive;\nspots are not patient-level.",
              transform=axes[1].transAxes, fontsize=fs.size("note"), color="#555555")
 fig.tight_layout()
 fs.save(fig, OUT, "figure11_strategy_construct_validity")

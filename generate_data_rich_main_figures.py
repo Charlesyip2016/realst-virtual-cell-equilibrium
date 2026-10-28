@@ -349,7 +349,7 @@ def figure4() -> None:
         color = {"spatial_game":"#0072B2", "majority_vote":"#009E73", "static":"#999999", "no_spatial":"#E69F00", "random_edges":"#D55E00"}.get(method, "#555555")
         ax_a.plot(agg.perturbation_fraction, agg["mean"], marker="o", ms=3, lw=1.3, color=color, label=method.replace("_", " ").title())
         ax_a.fill_between(agg.perturbation_fraction, agg["mean"]-agg["std"], agg["mean"]+agg["std"], color=color, alpha=.13)
-    ax_a.set(xlabel="Initial perturbation fraction", ylabel="Exact planted-state recovery", title="Synthetic recovery boundary (12 layouts; 5 seeds)")
+    ax_a.set(xlabel="Initial perturbation fraction", ylabel="Exact planted-state recovery", title="Synthetic recovery boundary (12 ecologies; 5 seeds)")
     ax_a.legend(frameon=False, ncol=2, loc="lower left"); fs.panel(ax_a, "a")
     piv = auc.pivot(index="strategy", columns="dataset", values="spatial_block_auc_mean").reindex(index=STRATEGIES, columns=["breast_visium", "prostate_h5ad", "colorectal_h5ad"])
     masked = np.ma.masked_invalid(piv.to_numpy())
