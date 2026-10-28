@@ -30,7 +30,8 @@ extra environments. Those are documented, not required.
 ```bash
 conda env create -f environment.yml
 conda activate realst-equilibrium
-# or: python -m venv .venv && pip install -r requirements.txt && pip install -e .
+pip install -e .          # the package is not on PyPI
+# or: python -m venv .venv && . .venv/bin/activate && pip install -e . pytest
 ```
 
 `pyproject.toml` declares Python ≥ 3.10. The unit tests were also observed to pass on

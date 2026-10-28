@@ -10,5 +10,6 @@ dependencies:
   - matplotlib>=3.7
   - openpyxl>=3.1
   - pip
-  - pip:
-      - realst-virtual-cell-equilibrium  # or: pip install -e .
+  - pytest>=7
+  # The package itself is not on PyPI: after `conda activate realst-equilibrium`,
+  # run `pip install -e .` from the repository root.
