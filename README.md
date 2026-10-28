@@ -41,7 +41,8 @@ pandas, scipy, matplotlib, openpyxl.
 ## Run
 
 ```bash
-python -m unittest discover -s tests -p "test_*.py"   # 16 tests, no data needed
+python -m unittest discover -s tests -p "test_*.py"   # the 9 core tests, no data needed
+python -m pytest tests -q                              # all 16, including the 7 figure-layout assertions
 python run_synthetic_benchmark.py                      # planted-equilibrium benchmark
 python run_experiments.py                              # six spatial runs -> outputs/
 python run_statistical_analysis.py                     # paired bootstrap + Wilcoxon

@@ -513,7 +513,11 @@ def save_figures(
     fig.savefig(figure_dir / "figure2_benchmark_stability_basins.pdf")
     plt.close(fig)
 
-    replicated = rank_replication.copy().sort_values("strategy_sensitivity_rank_rho")
+    # --max-datasets 1 removes every cross-cohort comparison, and the empty frame then has no
+    # rank column to sort by; the documented smoke-test flag failed here before the guard.
+    replicated = rank_replication.copy()
+    if not replicated.empty:
+        replicated = replicated.sort_values("strategy_sensitivity_rank_rho")
     fig, ax = plt.subplots(figsize=(9, 4.8))
     if not replicated.empty:
         labels = replicated["source_group"] + ":" + replicated["endpoint"]

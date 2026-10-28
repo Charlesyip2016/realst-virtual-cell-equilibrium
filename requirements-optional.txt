@@ -6,3 +6,4 @@ torch>=2.0
 STAGATE
 cellchat>=2.0   # R, install from GitHub: jinworks/CellChat
 commot
+pytest>=7
