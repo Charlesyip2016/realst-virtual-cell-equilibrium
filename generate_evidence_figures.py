@@ -15,12 +15,12 @@ import figure_style as fs
 
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE
+ROOT = HERE.parent
 OUT = HERE / "outputs"
 FIG = OUT / "figures"
 FIG.mkdir(exist_ok=True)
 DISPLAY = {"breast_visium": "Breast A1", "breast_visium_a2": "Breast A2", "prostate_h5ad": "Prostate",
-           "colorectal_h5ad": "CRC HD", "colon_visium_hd_fresh_frozen_public": "Colon HD FF"}
+           "colorectal_h5ad": "CRC HD", "colon_visium_hd_fresh_frozen_public": "Independent colon HD"}
 TECHNICAL = {"colorectal_visium_hd_public"}
 STRATEGIES = ["attack", "dormant", "invade", "neutral", "proliferate", "resist", "support", "suppress"]
 STRATEGY_COLORS = {"attack": "#D55E00", "dormant": "#CC79A7", "invade": "#E69F00", "neutral": "#999999",

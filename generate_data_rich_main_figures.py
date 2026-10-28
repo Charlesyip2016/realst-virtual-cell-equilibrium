@@ -214,6 +214,8 @@ def figure2() -> None:
     basins = basins[basins.dataset.isin(DATASET_ORDER)].copy()
     x = np.arange(len(basins)); ax_d.bar(x-.18, basins.n_equilibrium_basins, .36, color="#E69F00")
     twin = ax_d.twinx(); twin.scatter(x+.18, basins.dominant_basin_fraction, color="#009E73", s=34)
+    # An occupancy of exactly 0 or 1 would otherwise sit on the frame and be half-clipped.
+    twin.set_ylim(-0.08, 1.08); twin.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
     # The shared ladder hides the right spine, which is the twin's own axis line.
     twin.spines["right"].set_visible(True)
     ax_d.set(xticks=x, xticklabels=[DATASET_LABEL.get(v, v) for v in basins.dataset], ylabel="Number of basins", title="Basin topology: bars = count; dots = occupancy")
