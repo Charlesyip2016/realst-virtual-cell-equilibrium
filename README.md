@@ -39,6 +39,23 @@ Python 3.9.13, so that floor is conservative rather than a hard dependency — n
 in the core path evaluates a PEP 604 union at runtime. Core dependencies are numpy,
 pandas, scipy, matplotlib, openpyxl.
 
+## Start here: tutorial
+
+Notebook `tutorials/01_end_to_end_tutorial.ipynb` walks through the whole core
+analysis on the shipped data: load Breast A1, build the six-nearest-neighbour graph
+and interaction matrix, run the 5% perturbation benchmark against the four controls,
+and apply a strategy bias. It takes about one to two minutes and needs no download
+beyond the repository. It was executed from top to bottom with the released code
+(Python 3.10.11 / numpy 2.2.6 / pandas 2.3.3) before being committed, so the outputs in the
+file are real.
+
+```bash
+jupyter lab            # or: jupyter notebook
+# open tutorials/01_end_to_end_tutorial.ipynb
+```
+
+On a headless machine: `jupyter nbconvert --to notebook --execute tutorials/01_end_to_end_tutorial.ipynb`.
+
 ## Run
 
 ```bash
@@ -61,6 +78,7 @@ src/equilibrium_engine.py        the engine: graph, interaction estimator, updat
 virtual_cell_equilibrium/        thin compatibility package
 config/datasets.json             all run parameters (k, weights, seeds, grids)
 data/derived_inputs/             coordinates + iteration history for the six runs
+tutorials/                       executable end-to-end notebook (start here)
 tests/                           engine, statistics and benchmark unit tests
 run_*.py                         analysis entry points
 figure_style.py                  one font ladder + panel-letter rule for every figure

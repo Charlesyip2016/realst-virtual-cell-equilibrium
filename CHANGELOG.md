@@ -13,3 +13,6 @@ First public release of the spatial strategy-equilibrium analysis.
 - Planted synthetic benchmark with four layouts, three noise levels and five seeds.
 - Derived inputs for the six spatial runs shipped in `data/derived_inputs/`, so the
   main results reproduce from a clone without installing Real-ST.
+- Executable end-to-end tutorial (`tutorials/01_end_to_end_tutorial.ipynb`) with stored
+  outputs, and a README tutorial section; the repo layout now separates the guided
+  entry point from the full pipeline scripts.
