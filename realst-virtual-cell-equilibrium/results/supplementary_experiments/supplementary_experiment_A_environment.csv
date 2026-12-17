@@ -1,0 +1,2 @@
+python,numpy,scipy,platform,blas_threads
+3.9.13,1.24.4,1.9.1,Windows-10-10.0.19045-SP0,openblas=16;mkl=8
