@@ -1,0 +1,16 @@
+ligand_complex,receptor_complex,source,target,rank_a1,rank_a2
+HLA-B,CANX,attack,dormant,1.0,1.0
+HLA-B,CANX,attack,proliferate,2.0,2.0
+HLA-B,CANX,resist,dormant,3.0,3.0
+HLA-B,CANX,invade,dormant,4.0,12.0
+HLA-B,CANX,resist,proliferate,5.0,5.0
+HLA-B,CANX,attack,support,6.0,6.0
+HLA-B,CANX,invade,proliferate,7.0,14.0
+HLA-B,CANX,dormant,dormant,8.0,9.0
+HLA-B,CANX,suppress,dormant,9.0,8.0
+HLA-B,CANX,dormant,proliferate,10.0,15.0
+HLA-B,CANX,resist,support,11.0,13.0
+HLA-B,CANX,attack,invade,13.0,4.0
+HLA-B,CANX,suppress,proliferate,14.0,10.0
+HLA-B,CANX,resist,invade,17.0,11.0
+HLA-B,CANX,neutral,dormant,20.0,16.0

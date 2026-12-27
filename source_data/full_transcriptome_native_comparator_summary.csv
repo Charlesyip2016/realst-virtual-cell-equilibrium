@@ -1,0 +1,5 @@
+section,method,n_spots,n_genes_hvg,n_clusters,ari_vs_terminal_strategy,nmi_vs_terminal_strategy,graph_radius,epochs,status,official_resource_pairs,reported_interactions,top_magnitude_rank
+breast_A1,STAGATE,3798,2500.0,8.0,0.050417612234975547,0.11899496095745078,600.6,50.0,completed,,,
+breast_A1,LIANA,3798,,,,,,,completed,3580.0,83730.0,7.613270624861556e-14
+breast_A2,STAGATE,3987,2500.0,8.0,0.08683248108739462,0.1370614925006705,600.6040292905135,50.0,completed,,,
+breast_A2,LIANA,3987,,,,,,,completed,3580.0,82458.0,8.15804279599932e-14

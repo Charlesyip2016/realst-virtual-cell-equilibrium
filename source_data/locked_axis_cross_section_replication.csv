@@ -1,0 +1,4 @@
+axis,cellchat_sections_detected,commot_sections_detected,cellchat_prob_a1,cellchat_prob_a2,commot_signal_a1,commot_signal_a2
+support_to_attack_TGFb,2,2,0.000678917834408,0.0007889366202197,48.691533001088565,88.92042940584724
+support_to_proliferate_VEGF,1,2,0.0002404576192676,0.0,60.487167120865216,51.76402146700679
+suppress_to_attack_TGFb,2,2,0.000678860226786,0.0005635299628745,22.86190735089402,19.110514382331083

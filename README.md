@@ -26,8 +26,9 @@ and in the paper, because the valid domain of the method is part of its result.
 
 This repository is the public, reproducible core of the study: the interaction and
 update engine, every script that produces the main tables and figures, the derived
-inputs for the six spatial runs (about 4.8 MB), an executed end-to-end tutorial
-notebook, 16 tests, and the pre-registered decision rules. The raw GEO matrices and the
+inputs for the six spatial runs (about 4.8 MB), the 40 machine-readable source-data
+CSVs behind the article's Source Data workbook (`source_data/`), an executed
+end-to-end tutorial notebook, 16 tests, and the pre-registered decision rules. The raw GEO matrices and the
 manuscript text are not redistributed here; see **What is not here**.
 
 ---
@@ -42,6 +43,7 @@ manuscript text are not redistributed here; see **What is not here**.
 - [Controls, nulls and pre-registered stress tests](#controls-nulls-and-pre-registered-stress-tests)
 - [Run the analysis step by step](#run-the-analysis-step-by-step)
 - [Figures and tables](#figures-and-tables)
+- [Source data](#source-data)
 - [Key results a reader can reproduce](#key-results-a-reader-can-reproduce)
 - [Reproducibility and numerical drift](#reproducibility-and-numerical-drift)
 - [Interpreting the numbers: boundaries](#interpreting-the-numbers-boundaries)
@@ -107,6 +109,7 @@ The repository ships:
 
 - the interaction and update engine (`src/equilibrium_engine.py`);
 - the six-run analysis, synthetic benchmark and statistical pairing (`run_*.py`);
+- the 40 source-data CSVs behind the article's Source Data workbook (`source_data/`);
 - the three pre-registered stress tests and their decision rules;
 - figure and summary scripts;
 - an executed end-to-end tutorial (`tutorials/`) and 16 tests;
@@ -132,6 +135,7 @@ summarize_*.py, verify_*.py      cross-run summaries; ablation identity checks
 docs/                            algorithm specification, data provenance, reproducibility,
                                  pre-registration, external-method audit, reuse guide
 results/                         example outputs of the supplementary stress tests
+source_data/                     the 40 CSV tables behind the article's Source Data workbook
 ```
 
 ## Data contract and data dictionary
@@ -304,6 +308,16 @@ Core tables written by `run_experiments.py` include
 The main figures and their source tables are also in the article's Source Data
 workbook; this repository contains the scripts that generate them.
 
+## Source data
+
+`source_data/` mirrors the 40 CSV tables behind the article's Source Data workbook
+(figure source tables, per-seed ablation checks, dose/stability/basin/hysteresis
+summaries, paired statistical inference, cross-cohort concordance, the synthetic
+benchmark summary, organoid and longitudinal module tables, Squidpy and
+construct-validity tables, full-transcriptome comparator tables and targeted
+communication summaries). Files are named after their workbook sheets; the workbook
+itself is part of the submission package.
+
 ## Key results a reader can reproduce
 
 | Result | Value |
@@ -381,8 +395,8 @@ None of these optional workflows is needed to reproduce the main tables.
 
 ## What is not here
 
-The manuscript text, the submission package, the per-spot expression matrices and the
-raw GEO files. Publishing the manuscript in a public repository is the author's
+The manuscript text, the submission package (including the Source Data workbook xlsx),
+the per-spot expression matrices and the raw GEO files. Publishing the manuscript in a public repository is the author's
 disclosure decision, not a packaging default. The derived inputs in
 `data/derived_inputs/` are redistributed with the code so that the analysis reproduces
 from a clone; they contain observed coordinates and saved terminal strategy assignments

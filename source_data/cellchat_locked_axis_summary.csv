@@ -1,0 +1,7 @@
+"source","target","pathway_name","prob","pval","section"
+"support","attack","TGFb",0.000678917834408043,0,"breast_A1"
+"support","proliferate","VEGF",0.000240457619267637,0,"breast_A1"
+"suppress","attack","TGFb",0.000678860226786025,0,"breast_A1"
+"support","attack","TGFb",0.000788936620219794,0,"breast_A2"
+"support","proliferate","VEGF",0,1,"breast_A2"
+"suppress","attack","TGFb",0.000563529962874569,0,"breast_A2"

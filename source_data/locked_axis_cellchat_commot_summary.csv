@@ -1,0 +1,7 @@
+axis,source,target,pathway_name,prob,pval,section,commot_signal,cellchat_detected,commot_detected
+support_to_attack_TGFb,support,attack,TGFb,0.000678917834408,0,breast_A1,48.691533001088565,True,True
+support_to_attack_TGFb,support,attack,TGFb,0.0007889366202197,0,breast_A2,88.92042940584724,True,True
+suppress_to_attack_TGFb,suppress,attack,TGFb,0.000678860226786,0,breast_A1,22.86190735089402,True,True
+suppress_to_attack_TGFb,suppress,attack,TGFb,0.0005635299628745,0,breast_A2,19.110514382331083,True,True
+support_to_proliferate_VEGF,support,proliferate,VEGF,0.0002404576192676,0,breast_A1,60.487167120865216,True,True
+support_to_proliferate_VEGF,support,proliferate,VEGF,0.0,1,breast_A2,51.76402146700679,False,True

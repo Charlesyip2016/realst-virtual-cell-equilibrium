@@ -1,0 +1,4 @@
+dataset,n_spots,n_strategies,mean_same_strategy_enrichment_z,max_same_strategy_enrichment_z,max_cross_strategy_enrichment_z,graph_k,permutations
+breast_visium,3798,8,30.96555975256115,54.3622036916731,5.729206593115601,6,200
+prostate_h5ad,6660,8,21.862076241626045,67.25946268044082,12.441578200426992,6,200
+colorectal_h5ad,2246,8,28.18127405403128,54.660554575480226,4.248805224892409,6,200

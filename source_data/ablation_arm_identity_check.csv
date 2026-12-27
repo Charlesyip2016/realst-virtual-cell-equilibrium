@@ -1,0 +1,7 @@
+dataset,n_agents,static==start,no_interaction==start,no_spatial==start,spatial==start,recovery_all_three,recovery_spatial,predicted_1_minus_frac,meanfield_spread,anchor_gap,spread<mw
+breast_visium,3798,True,True,True,False,0.949974,0.963665,0.949974,0.1434,0.6,True
+breast_visium_a2,3987,True,True,True,False,0.950088,0.968648,0.950088,0.2577,0.6,True
+prostate_h5ad,6660,True,True,True,False,0.95,0.95961,0.95,0.2378,0.6,True
+colorectal_h5ad,2246,True,True,False,False,0.950134,0.970614,0.950134,0.6044,0.6,False
+colorectal_visium_hd_public,2246,True,True,False,False,0.950134,0.970614,0.950134,0.6044,0.6,False
+colon_visium_hd_fresh_frozen_public,7569,True,True,True,False,0.950059,0.967763,0.950059,0.403,0.6,True

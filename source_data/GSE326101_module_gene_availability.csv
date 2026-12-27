@@ -1,0 +1,11 @@
+patient,timepoint,module,available_genes,n_available,n_barcodes
+0022,pre,malignant_expansion,MKI67;TOP2A;CCNB1;STMN1;UBE2C;CENPF;EPCAM,7,3694
+0022,pre,immune_pressure,CD3D;CD3E;CD8A;NKG7;GZMB;PRF1;CCL5,7,3694
+0022,pre,stromal_barrier,COL1A1;COL1A2;COL3A1;DCN;LUM;SPARC;FN1;TGFB1,8,3694
+0022,pre,dormancy_stress,BCL2;KLF6;NR4A1;DDIT3;HIF1A;SLC2A1;JUN;FOS,8,3694
+0022,pre,epithelial_integrity,EPCAM;KRT8;KRT18;CLDN1;MUC1,5,3694
+0022,post,malignant_expansion,MKI67;TOP2A;CCNB1;STMN1;UBE2C;CENPF;EPCAM,7,240
+0022,post,immune_pressure,CD3D;CD3E;CD8A;NKG7;GZMB;PRF1;CCL5,7,240
+0022,post,stromal_barrier,COL1A1;COL1A2;COL3A1;DCN;LUM;SPARC;FN1;TGFB1,8,240
+0022,post,dormancy_stress,BCL2;KLF6;NR4A1;DDIT3;HIF1A;SLC2A1;JUN;FOS,8,240
+0022,post,epithelial_integrity,EPCAM;KRT8;KRT18;CLDN1;MUC1,5,240

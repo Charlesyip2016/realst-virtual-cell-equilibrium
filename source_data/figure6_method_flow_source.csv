@@ -1,0 +1,7 @@
+step,implemented evidence
+coordinates + terminal strategy,observed input
+k-nearest neighbours,k=6
+interaction estimation,"log enrichment, Laplace smoothing, row centring, clipping"
+update,memory 0.6; interaction 0.5; max 40 rounds
+dose,8 strategies; bias -0.60 to +0.60 at 9 levels
+stability/basins,5% perturbation; 5 seeds; 36 initial conditions
