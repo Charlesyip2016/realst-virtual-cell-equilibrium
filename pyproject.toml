@@ -9,7 +9,7 @@ description = "Spatially grounded virtual-cell strategy-equilibrium analysis for
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
-authors = [{name = "Zheng Ye"}]
+authors = [{name = "Jimin Yang"}, {name = "Zhongcheng Xie"}, {name = "Zheng Ye"}]
 dependencies = [
   "numpy>=1.24",
   "pandas>=2.0",

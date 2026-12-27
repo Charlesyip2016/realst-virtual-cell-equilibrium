@@ -2,17 +2,32 @@ cff-version: 1.2.0
 message: "If you use this code, please cite the software and the associated manuscript."
 type: software
 authors:
+  - given-names: Jimin
+    family-names: Yang
+    email: jimiyoung@wchscu.edu.cn
+    orcid: "https://orcid.org/0000-0003-0484-6639"
+    affiliation: "Department of Otolaryngology, Head and Neck Surgery, West China Hospital, Sichuan University, Chengdu, China; Department of Anatomy, Hengyang Medical School, University of South China, Hengyang, China"
+  - given-names: Zhongcheng
+    family-names: Xie
+    email: xzc_usc@163.com
+    orcid: "https://orcid.org/0000-0001-9070-9088"
+    affiliation: "Department of Otolaryngology, Head and Neck Surgery, West China Hospital, Sichuan University, Chengdu, China; Department of Anatomy, Hengyang Medical School, University of South China, Hengyang, China"
   - given-names: Zheng
     family-names: Ye
     email: charles_ye@126.com
+    affiliation: "Guangzhou University, Guangzhou, Guangdong, China"
 title: "Spatially grounded virtual agents reveal strategy-dependent tumour equilibria - analysis code"
 version: "0.1.0"
-date-released: "TODO-SET-DATE"
-repository-code: "TODO-SET-GITHUB-URL"
+date-released: "2026-12-27"
+repository-code: "https://github.com/Charlesyip2016/realst-virtual-cell-equilibrium"
 license: MIT
 preferred-citation:
   type: article
   authors:
+    - given-names: Jimin
+      family-names: Yang
+    - given-names: Zhongcheng
+      family-names: Xie
     - given-names: Zheng
       family-names: Ye
   title: "Spatially grounded virtual agents reveal strategy-dependent tumour equilibria"
